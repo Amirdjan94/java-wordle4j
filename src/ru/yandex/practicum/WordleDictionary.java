@@ -1,5 +1,8 @@
 package ru.yandex.practicum;
 
+import ru.yandex.practicum.data.GameSettings;
+
+import java.util.ArrayList;
 import java.util.List;
 
 /*
@@ -9,6 +12,20 @@ import java.util.List;
  */
 public class WordleDictionary {
 
-    private List<String> words;
+    private List<String> words = new ArrayList<>();
+
+    public List<String> getWords() {
+        return words;
+    }
+
+    public void add(String newWord) {
+        if (newWord.trim().length() == GameSettings.WORD_LENGTH) {
+            words.add(newWord.toLowerCase().replace("ё", "е").trim());
+        }
+    }
+
+    public boolean contains(String str) {
+        return words.contains(str);
+    }
 
 }
